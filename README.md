@@ -29,11 +29,21 @@ Test reconstruction error (MSE per pixel, 5,000 unseen faces):
 - The VAE's KL term keeps the codes in a compact cloud around zero (std ≈ 1.1 in 2D), while the AE's codes are uncentred (range −3.8 to 17.3).
 - The 64-dim VAE switches off 6 of its 64 latent dimensions (58 active): it uses only as much of the latent space as it needs.
 
+### Generation: VAE vs AE
+
+New faces decoded from random points z ~ N(0, I) in the VAE latent space:
+
+![VAE samples from N(0, I)](vae_samples.png)
+
+The same idea with the plain AE: random points decode into broken images for 16 and 64 dimensions, even when they are sampled with the mean and std of the real codes:
+
+![Decoding random points in the AE latent space](ae_random_points.png)
+
 ## How to run
 
-1. Open `ae_vs_vae_celeba.ipynb` in Google Colab and choose **Runtime → Change runtime type → T4 GPU**.
+1. Open `project4.ipynb` in Google Colab and choose **Runtime → Change runtime type → T4 GPU**.
 2. Run all cells. The first run streams the CelebA subset from Hugging Face (`flwrlabs/celeba`, about 2 minutes) and trains the 6 models (about 20 minutes). Data and weights are cached on Google Drive, so later runs load in seconds.
 
 ## Data
 
-[CelebA](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) is available for non-commercial research purposes only. The dataset itself is not included in this repository.
+[CelebA](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html)
